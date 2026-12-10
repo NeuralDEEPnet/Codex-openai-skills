@@ -9,6 +9,15 @@ Evals: 3d-04, 3d-05, core-03, core-04.
 Outcome: structural checks pending; behavioral evaluation pending.
 Status: candidate; do not describe as physically validated.
 
+## 2026-12-10 — "it builds" passed a visibly wrong part
+Source: first real run of the 3dj.app public tools on a published starter (`docs/examples/curtain-hook/`); no client artifacts.
+Observation: the starter returned valid, one closed body, fits bed — while the arm sat 8 mm above the clip. Caught by a measured height (24 mm) disagreeing with its driving parameter (16 mm) and by the view. The minimum-section failure was a knife edge that the tool's "raise the wall" hint would not fix; an attempted fix made it worse and was reverted. Extremes had been run on the defective revision only.
+Scope: brief-to-live-product, evidence pack, create-model capability notes.
+Rule: compare measured dimensions with driving parameters; locate a failing check in a highlighted view before acting on a remediation hint; a fix is a new revision that is re-measured; evidence does not carry across revisions.
+Evals: live-03, evidence-02.
+Outcome: structural checks pass; rules derived from one run, behavioral evaluation pending.
+Status: candidate.
+
 ## 2026-11-08 — print path: stale tool knowledge and untriggered skills
 Source: repository inspection against the live 3DJ connector catalogue; no client artifacts.
 Observation: `capabilities.md` described `cad_validate_script` as syntax-only and the OpenSCAD tools as undeployed, while the live catalogue advertised kernel builds, renders, assembly checks and exports — so an agent following the skill would under-use real tools or misdescribe them. The four print skills had no trigger guidance, no link to the shared process, and no evals.

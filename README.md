@@ -129,6 +129,6 @@ Public under `.agents/skills/`:
 - **print-production** — mesh, print and quote-readiness checks.
 - **brief-to-live-product** — one brief to measured CAD, geometry evidence, renders and a turnaround derived from the real geometry, and a live configurator, with a gate between each stage.
 
-For physical parts, the receipt's geometry rows are filled per the **evidence pack** (`.agents/skills/3d-object-design/references/evidence-pack.md`): each row names the tool behind it and carries the receipt's confidence label.
+A worked example with real kernel measurements, including a rejected revision, is in [docs/examples/curtain-hook](docs/examples/curtain-hook/README.md). For physical parts, the receipt's geometry rows are filled per the **evidence pack** (`.agents/skills/3d-object-design/references/evidence-pack.md`): each row names the tool behind it and carries the receipt's confidence label.
 
 These openly available skills are usable with Codex or other compatible agents. The ChatGPT plugins themselves require separate directory submission, review and approval. Connecting an MCP backend requires account authorization where applicable.

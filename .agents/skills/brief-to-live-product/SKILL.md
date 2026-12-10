@@ -14,10 +14,10 @@ Before starting, read `../design-core/SKILL.md` (depth, lean delivery, reduction
 | # | Stage | Produces | Gate to pass before the next stage |
 |---|---|---|---|
 | 1 | Brief and DNA | brief, hypothesis user panel, shared DNA with anti-principles, package and constraints | the DNA can reject an attractive design; dimensions and process are stated or flagged as assumed |
-| 2 | Parametric geometry | editable script with named, bounded parameters; 2–3 architectures at blockout, one developed | it builds; views were actually looked at |
+| 2 | Parametric geometry | editable script with named, bounded parameters; 2–3 architectures at blockout, one developed | it builds; views were actually looked at; each measured dimension agrees with the parameter that should drive it |
 | 3 | Geometry evidence | the receipt's 3D checks, filled per `../3d-object-design/references/evidence-pack.md` | every row carries a confidence label (measured / observed / inferred / assumed) and the tool behind it; untested claims are in Not done; no blocking defect (open mesh, interference, wall under process minimum, does not fit the bed) |
 | 4 | Imagery from the geometry | product stills and a short turnaround, briefed from the built model's real proportions, parts and dimensions | each image is checked against the model views: same part count, proportions, openings; mismatches are regenerated or labelled "concept, not the product" |
-| 5 | Live configurator | an interactive page whose controls are the script's own parameters and ranges | every control maps to a real parameter; extreme values were built and still pass stage 3's blocking checks |
+| 5 | Live configurator | an interactive page whose controls are the script's own parameters and ranges | every control maps to a real parameter; the default and the extreme values of the *current* revision were built and still pass stage 3's blocking checks |
 | 6 | Handoff | links and files, the Design Receipt (`../design-core/references/design-receipt.md`) covering all four artifacts, one next step | the Not-done list and AI-use disclosure are filled |
 
 Run the stages in order. A change after stage 2 (a new dimension, a different split) re-runs stage 3 before any image or page is updated — imagery and configurator never lead the geometry. Targeted revisions stay targeted: re-run only the stages downstream of what changed.
@@ -25,6 +25,8 @@ Run the stages in order. A change after stage 2 (a new dimension, a different sp
 ## Stage notes
 
 **2 — Geometry.** Prefer code-parametric CAD (Replicad/OpenCascade, OpenSCAD, CadQuery) over text-to-mesh for anything with real dimensions. Parameters carry names a customer would understand, defaults, and ranges that cannot break the part: couple them (a width slider cannot exceed the bed; a wall cannot drop below the process minimum).
+
+**2→3 — "It builds" is not a gate.** A script can return one closed body that fits the bed and still be wrong. Compare the measured bounding box with the parameters that should drive it (a 16 mm width that measures 24 mm is a defect), then look at the views to find out why. When a check fails, locate it in a highlighted view before acting on a tool's remediation hint: a "thin wall" may be a knife edge that no wall parameter fixes. A fix is a new revision: re-measure it, and revert if it is worse. Evidence gathered on an earlier revision does not carry over.
 
 **3 — Evidence.** Fill the rows from tool output, not from intent. A dimension read off the script is `inferred`, not `measured`. If nothing was built in this environment, say so, leave those rows "not run", and stop the pipeline here with the build as the one next step — do not generate imagery of an unbuilt part and call it the product.
 

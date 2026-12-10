@@ -21,9 +21,10 @@ A dimension read from source code is `inferred`, not `measured`. A generated pro
 | Check | Method | Result | Threshold | Pass | Confidence |
 |---|---|---|---|---|---|
 | Bounding box (mm) | <kernel / mesh tool> | | fits <printer> envelope | | measured / not run |
+| Each driven dimension vs its parameter | bbox vs parameter value | | equal within tolerance | | |
 | Volume · mass in <material> | | | — | | |
 | Bodies · closed mesh | | | 0 open, 0 non-manifold edges | | |
-| Minimum wall | | | ≥ process minimum (FDM 0.8 mm; 1.2 mm recommended) | | |
+| Minimum section (located in a thin-wall view) | | | ≥ process minimum (FDM 0.8 mm; 1.2 mm recommended) | | |
 | Overhangs · longest bridge | | | ≤ 45° unsupported | | |
 | Assembly: interference · min clearance | | | 0.00 mm³ · ≥ design clearance | | |
 | Joint sweep (range, first collision) | | | no collision in range | | |
@@ -33,6 +34,8 @@ A dimension read from source code is `inferred`, not `measured`. A generated pro
 **Files that exist:** <format + how obtained> · **Files that do not:** <…>
 **First physical test:** <the one coupon or print to make first, and what it decides>
 ```
+
+Every row belongs to one revision: when the geometry changes, rows not re-run are marked "not re-run on <rev>" and listed under Not done. A worked example with a rejected revision, a failing check and a reverted fix is in the repository at `docs/examples/curtain-hook/`.
 
 Delete rows that do not apply (no assembly, no joints); do not write "N/A". If no geometry tool ran, the rows still ship with Result "not run", and "build it and fill this table" becomes the receipt's one next validation.
 
