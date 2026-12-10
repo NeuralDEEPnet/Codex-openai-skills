@@ -198,5 +198,10 @@
   "query": "I accepted the quote you showed me last week, has my print shipped yet?",
   "skill": "design-review",
   "should_trigger": false
+ },
+ {
+  "query": "our printable hook configurator passed every check at the defaults and the min and max values, can we publish it today?",
+  "skill": "brief-to-live-product",
+  "should_trigger": true
  }
 ]

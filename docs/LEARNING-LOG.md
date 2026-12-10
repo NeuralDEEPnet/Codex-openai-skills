@@ -23,7 +23,7 @@ Source: the same worked example taken to revisions D and E with the public kerne
 Observation: at rod 35 mm and lift 15 mm the hook was one closed body, fit the bed and had a 1.98 mm minimum wall, yet the top view showed the eyelet in the clip and an assembly check with the rod measured 37.8 mm³ of interference. My own estimate of the web there (1.3 mm) was wrong; a probe measured 2.0 mm starting inside the bore. In the eval run the skills raised scores where they loaded and often did not load on short, confident asks.
 Scope: evidence pack, design receipt, brief-to-live-product, design-review, software-design, print-production descriptions.
 Rule: model the mating part as a reference body and check interference; choose corners by interaction and narrow ranges rather than ship a bad control; sampled checks are screens and a probe beats an estimate; say whether `measured` is on the model or on the part; descriptions claim short readiness checks and one-file pages explicitly.
-Evals: configurator-corner, live-04, 4 trigger queries.
+Evals: configurator-corner, live-04, 5 trigger queries.
 Outcome: see `docs/EVAL-RESULTS.md`.
 Status: candidate.
 

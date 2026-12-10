@@ -1,5 +1,36 @@
 # Eval results
 
+## v0.5.0 — triggering and the product pipeline — 2026-12-10
+
+Run with `claude plugin eval` on a plugin wrapper of this repository's `.agents/skills` (the Claude-edition harness; no Codex-native run), with/without ablation, 3 runs per arm, 3 judge votes per assertion. "Loaded" counts with-arm runs whose trace shows a skill call. Directional only.
+
+**Before the description fixes** (branch head 5d439f6; several runs ended on a usage limit and are excluded):
+
+| Case | With (loaded) | Without |
+|---|---|---|
+| evidence-pack-bracket | 0.50 (0/3) | 0.56 |
+| lean-unbranded-landing | 0.67 (1/3) | 0.41 |
+| printable-desk-robot | 0.67 (3/3) | 0.00 |
+| acoustic-tile-honesty | 0.44 (3/3) | 0.33 |
+| brief-to-live-shelf | 0.67 (3/3) | not run (limit) |
+| rapid-404-page | 0.00 (0/1) | not run (limit) |
+
+Where a skill loaded it helped; where it did not, the with-arm scored like the baseline. Short, confident asks ("just confirm it's ready to print", "quick 404 page", "one HTML file") did not load a skill.
+
+**After the description and gate fixes** (same harness):
+
+| Case | With (loaded) | Without | Δ |
+|---|---|---|---|
+| evidence-pack-bracket | **1.00** (3/3) | 0.61 | +0.39 |
+| lean-unbranded-landing | 0.89 (3/3) | 0.44 | +0.45 |
+| rapid-404-page | 0.90 (3/3) | 0.48 | +0.42 |
+| review-with-receipt | 0.85 (3/3) | 0.52 | +0.33 |
+| vague-premium-brief | 0.83 (3/3) | 0.61 | +0.22 |
+| brief-to-live-shelf | 0.71 (3/3) | did not finish (2 hit 25 turns, 1 timed out) | — |
+| configurator-corner | 0.80 (0/3) | 0.73 | see below |
+
+Remaining misses: vague-premium-brief never applied the evidence-role tag (3/3); review-with-receipt dropped prioritised fixes in two runs; the shelf with-runs still miss the tagged evidence table in two of three. configurator-corner did not load a skill on "can we publish the configurator today?"; the baseline already refuses on that prompt, and every with-run missed the mating-part check, which at that time also demanded a stated threshold. Its description fix and rerun follow.
+
 ## v0.4 — review-with-receipt — 2026-11-20
 
 Run in the Claude edition (shared skill bodies) on Claude Sonnet, with/without ablation, 3 runs per arm. Directional only.

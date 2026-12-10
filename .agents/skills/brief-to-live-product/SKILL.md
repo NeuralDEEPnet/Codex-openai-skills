@@ -1,6 +1,6 @@
 ---
 name: brief-to-live-product
-description: Take one physical-product brief all the way to a live, shareable product — measured parametric CAD, an evidence pack, product stills and a turnaround film grounded in the real geometry, and a published interactive configurator — as one coordinated pipeline with a gate between each stage. Use for "take this idea to a product page", "I want the model, renders and a configurator for this part", "launch this printable product", or any ask that needs geometry, imagery and an interactive page to agree with each other. Do not use for geometry only (3d-object-design, create-model), imagery of an object that will not be built (image-design), or a launch with no physical product (design-director).
+description: Take one physical-product brief all the way to a live, shareable product — measured parametric CAD, an evidence pack, product stills and a turnaround film grounded in the real geometry, and a published interactive configurator — as one coordinated pipeline with a gate between each stage. Use for "take this idea to a product page", "I want the model, renders and a configurator for this part", "launch this printable product", "the checks pass, can we publish the configurator?", or any ask that needs geometry, imagery and an interactive page to agree with each other. Do not use for geometry only (3d-object-design, create-model), imagery of an object that will not be built (image-design), or a launch with no physical product (design-director).
 ---
 
 # Brief to live product

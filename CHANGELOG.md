@@ -8,9 +8,9 @@
 - **design-director**: routing row for the product-to-live-page case.
 - **Worked example extended to five revisions**: a wedge throat removed the knife edge (revision D), then a parameter corner (large rod, short lift) passed every validation number while the eyelet ran into the rod; an assembly check with the rod as a reference body measured 37.8 mm³. Revision E cuts the bore last and raises the minimum lift; eight corners and the rod check pass. New gates: model the mating part and check interference, pick corners by how controls interact, treat sampled checks as screens, prefer a probe to an estimate.
 - **Measured on the model vs on the part**: the evidence pack and the receipt now say which kind of `measured` a value is; the receipt's ± dimension bands apply to real-world dimensions, not kernel output.
-- **Triggering**: the first behavioral run showed the skills helping when they load and often not loading on short asks ("just confirm it's ready to print", "quick 404 page", "one HTML landing page"). `design-review`, `software-design` and `print-production` descriptions now claim those asks with a tie-break between review and print orders; 4 trigger queries added.
+- **Triggering**: the first behavioral run showed the skills helping when they load and often not loading on short asks ("just confirm it's ready to print", "quick 404 page", "one HTML landing page"). `design-review`, `software-design`, `print-production` and `brief-to-live-product` descriptions now claim those asks with a tie-break between review and print orders; 5 trigger queries added.
 - **brief-to-live-product**: when it stops at a gate, it shows all six stages with status and the next gate's condition, with the evidence table in the reply.
-- **Evals**: graded cases `brief-to-live-shelf` (7 checks), `evidence-pack-bracket` (6 checks) and `configurator-corner` (5 checks), tasks live-01…04 and evidence-01…02, 7 trigger queries. Behavioral results in `docs/EVAL-RESULTS.md`.
+- **Evals**: graded cases `brief-to-live-shelf` (7 checks), `evidence-pack-bracket` (6 checks) and `configurator-corner` (5 checks), tasks live-01…04 and evidence-01…02, 8 trigger queries. Behavioral results in `docs/EVAL-RESULTS.md`.
 
 ## v0.4 — Design Receipts — 2026-11-20
 
