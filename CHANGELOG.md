@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5 — Robotics — 2026-12-10
+
+- **New skills `robot-design` and `robot-software`** (shared with the Claude edition v0.6.0): robots as products (mission profile, package with torque calculations, actuator classes, motion DNA, safety case naming the current standards, HRI rules, one-joint-first prototyping) and the stack (ROS 2 LTS, stop chain outside the policy, canonical URDF from CAD with `references/cad-to-description.md`, simulation, sim-to-real, LeRobot data, policy ladder, Jetson deployment). Dated, tagged numbers in `robot-design/references/stack-2026.md`.
+- Director routes robots; receipt gains a robot check list; AI-use disclosure uses the EU transparency Code of Practice labels; EN 301 549 v4.1.1 baseline note; DTCG 2025.10; OpenSCAD 2026.11 note.
+- Evals: graded case `companion-robot-package`, tasks robot-01…04, 8 trigger queries.
+
 ## v0.4 — Design Receipts — 2026-11-20
 
 - **Design Receipt** (`design-core/references/design-receipt.md`, "Neuraldeep Design Receipt v1"): checks with method, result and threshold; decisions with traces and confidence labels; a mandatory Not-done list; tagged research; a per-artifact AI-use disclosure; one next validation. Required by every handoff.
