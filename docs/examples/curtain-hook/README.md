@@ -1,65 +1,92 @@
-# Worked example — geometry evidence on a real part
+# Worked example: geometry evidence on a real part
 
-A real run of stages 2–3 of `brief-to-live-product` (parametric geometry, then geometry evidence) on one small part, kept with its failures. It exists to show what the evidence rows look like when filled from tool output, and why "it builds" is not a gate.
+A real run of stages 2 and 3 of `brief-to-live-product`, plus the checks behind stages 4 and 5, on one small part. It is kept with its failures. It shows what the receipt's geometry rows look like when tools fill them, and why "it builds" is not a gate.
 
-**Part:** curtain lift riser hook — a C-clip that snaps over a curtain rod and raises the hanging point. **Source:** the public `curtain-lift-hook` starter from the 3dj.app connector. **Tools:** `cad_validate_script` and `cad_render_views` (public, no account), run 2026-12-10. **Not run:** export, save, configurator publish, imagery, any print.
+**Part:** curtain lift riser hook. A C-clip snaps sideways onto a curtain rod and carries the curtain ring from an eyelet above it. **Source:** the public `curtain-lift-hook` starter of the 3dj.app connector. **Tools:** `cad_validate_script`, `cad_render_views`, `cad_check_assembly`, `cad_compare_revisions`, `cad_get_configurator`, `compose_design_brief`. All are public and need no account. Run 2026-12-10. **Not run:** export, save, publish, image generation, slicing, printing.
 
 ## What happened
 
-| Rev | Change | Built | Bounding box (mm) | Mass PLA | Min wall | Overhang fraction | Verdict |
-|---|---|---|---|---|---|---|---|
-| A | starter as published, defaults | 1 closed body | 28.5 × 62.9 × **24.0** | 10.14 g | **0.66 mm** | 0.039 | rejected |
-| B | Z offsets removed; brace cleared from bore | 1 closed body | 26.5 × 62.9 × 16.0 | 7.29 g | **0.66 mm** | 0.000 | accepted for a fit coupon, one check failing |
-| C | round lips added at the throat | 1 closed body | 26.5 × 62.9 × 16.0 | 7.45 g | **0.17 mm** | 0.000 | rejected, reverted to B |
+| Rev | Change | Bounding box (mm) | Mass PLA | Min wall (mm) | Verdict | Caught by |
+|---|---|---|---|---|---|---|
+| A | starter as published | 28.5 × 62.9 × **24.0** | 10.14 g | **0.66** | rejected | height disagreed with the width parameter; the view showed why |
+| B | Z offsets removed, brace cleared from the bore | 26.5 × 62.9 × 16.0 | 7.29 g | **0.66** | one check failing | thin-wall view located it at the throat lips |
+| C | round lips added at the throat | 26.5 × 62.9 × 16.0 | 7.45 g | **0.17** | rejected, reverted to B | re-measuring after the fix |
+| D | throat cut as a wedge through the rod axis | 24.4 × 62.9 × 16.0 | 7.08 g | 3.18 | passes at defaults, wrong at one corner | the rod modelled as a part: **37.8 mm³** interference |
+| E | bore cut last, from everything; lift minimum raised to 30 mm | 24.4 × 62.9 × 16.0 | 7.08 g | 3.18 | accepted for a fit coupon | |
 
-All values `measured` by the OpenCascade kernel through `cad_validate_script`.
+Every revision built as one closed body that fits the bed. All figures are kernel measurements of the model, not of a printed part.
 
-**Revision A passed every yes/no check a careless reviewer would stop at** — valid, one body, closed, fits the bed — and was wrong. Two things caught it:
-
-1. *A measured number disagreed with the parameter that should drive it.* Bracket width is 16 mm; the part measured 24 mm tall. 
-2. *The view showed why.* The arm and brace sit 8 mm above the clip (`rev-a-iso-overhangs.png`), because the script lifted boxes that already rest on Z = 0.
+**A: a part can pass every yes/no check and be wrong.** Valid, one body, closed, fits the bed. Bracket width is 16 mm and the part measured 24 mm tall. The view showed the arm and brace sitting 8 mm above the clip, because the script lifted boxes that already rest on Z = 0.
 
 ![Revision A: arm and brace float above the clip](rev-a-iso-overhangs.png)
 
-**Revision B** fixes the alignment: height equals the width parameter, overhang fraction drops to zero, mass falls 28 %. The minimum-wall check still fails at 0.66 mm. The thin-wall view locates it: not a wall at all, but a knife edge where the flat throat cut meets the ring (red, `rev-b-iso-thin-walls.png`). The tool's remediation hint — "raise the wall parameter" — would not have fixed it; the view overruled the hint.
+**B: locate a failing check before acting on the hint.** Alignment fixed: height equals the width parameter and mass falls 28 %. Minimum wall still fails at 0.66 mm. The thin-wall view put it at the throat lips: not a wall, but a knife edge where a flat-sided cut met the ring. The tool's hint, "raise the wall parameter", would not have fixed it.
 
 ![Revision B: aligned, with the knife edge at the throat lip in red](rev-b-iso-thin-walls.png)
 
-**Revision C** tried to blunt the lips with added cylinders and made the thinnest section worse (0.17 mm slivers). A fix is a new revision and gets re-measured like any other; this one was reverted.
+**C: a fix is a new revision.** Cylinders added to blunt the lips left 0.17 mm slivers. Re-measured, rejected, reverted.
 
-## Receipt rows (revision B)
+**D: change the construction, not the symptom.** The throat is now a wedge whose faces pass through the rod axis, so each lip ends square to the ring. Minimum wall goes from 0.66 to 3.18 mm and now tracks the wall parameter (3.2).
 
-**Geometry source:** `rev-b.replicad.js` · **Built with:** 3dj.app `cad_validate_script` / `cad_render_views`, 2026-12-10
+**D to E: a corner can pass every number and still be wrong.** At rod 35 / lift 15 / wall 2 / eyelet 10 the validation passed: one closed body, minimum wall 1.98 mm, fits the bed. The top view showed the eyelet running into the clip.
+
+![Revision D at rod 35, lift 15, wall 2, eyelet 10: the eyelet runs into the clip](rev-d-corner-top.png)
+
+An estimate from the parameters said 1.3 mm of material was left between the bore and the eyelet hole. A probe disagreed. Intersecting the part with a thin sliver along that line measured 2.0 mm of material, starting 0.68 mm *inside* the bore: the eyelet boss was reaching into the rod's space. With the rod modelled as a second part, the assembly check turned that into a number: 37.8 mm³ of interference. The estimate was wrong, the measurement was right, and no wall check could have seen it.
+
+Revision E cuts the bore last, from everything, so no feature can reach into the rod's space. It also raises the lift minimum from 15 to 30 mm: by calculation the eyelet hole needs about 28 mm of lift to clear the clip by one wall at the largest rod, wall and eyelet.
+
+![Revision E at defaults: every face at or above 1.2 mm](rev-e-iso-thin-walls.png)
+
+## Receipt rows (revision E)
+
+**Geometry source:** `rev-e.replicad.js` · **Built with:** 3dj.app kernel tools, 2026-12-10 · every row re-run on E
 
 | Check | Method | Result | Threshold | Pass | Confidence |
 |---|---|---|---|---|---|
-| Bounding box | kernel | 26.46 × 62.87 × 16.00 mm | fits 220 × 220 × 250 | yes | measured |
-| Height vs driving parameter | kernel bbox vs `Bracket width` | 16.00 vs 16 | equal | yes | measured |
-| Volume · mass (PLA 1.24 g/cm³) | kernel | 5,880.6 mm³ · 7.29 g | — | — | measured |
-| Bodies · closed mesh | kernel | 1 · closed | 1 · closed | yes | measured |
-| Minimum section | kernel print check + thin-wall view | 0.66 mm at the throat lips | ≥ 0.8 mm | **no** | measured, located by view (observed) |
-| Overhangs | kernel print check, printed flat on the C profile | fraction 0.000 | ≤ 45° unsupported | yes | measured |
-| Extreme: rod 35 / lift 100 / width 30 / wall 2 / eyelet 10 | kernel, revision B | 39.9 × 126.5 × 30.0 mm, 17.79 g, closed, min section **0.63 mm** | build, closed, fit, ≥ 0.8 mm | **no** (same lip edge) | measured |
-| Extreme: rod 10 / lift 15 / width 10 / wall 6 / eyelet 10 | kernel, revision B | 29.3 × 37.0 × 10.0 mm, 6.32 g, closed, min section 2.01 mm | build, closed, fit, ≥ 0.8 mm | yes | measured |
-| Rod fit (18 mm bore on the real rod) | — | not measured | snap on, stay on | — | assumed |
+| Bounding box | `cad_validate_script` | 24.37 × 62.87 × 16.00 mm | fits 220 × 220 × 250 | yes | measured on the model |
+| Driven dimensions vs parameters | bounding box and wall figure against the parameters | height 16.00 = width 16; length 62.87 against 62.90 from rod, wall, lift and eyelet; wall 3.18 against 3.2 | within 0.05 mm (curve faceting) | yes | measured on the model |
+| Volume · mass (PLA 1.24 g/cm³) | kernel | 5,711.8 mm³ · 7.08 g | | | measured on the model |
+| Bodies · closed mesh | kernel | 1 · closed | 1 · closed | yes | measured on the model |
+| Minimum section | kernel wall figure (ray-sampled) and thin-wall views: iso, top, front, right | 3.18 mm; no red or amber face | ≥ 0.8 mm, 1.2 mm recommended | yes | measured on the model; views observed |
+| Overhangs | kernel, printed flat on the C profile | 0 % of surface beyond 45° | ≤ 45° unsupported | yes | measured on the model |
+| Rod space clear | rod as a reference part, `cad_check_assembly` | 0.00 mm³, touching, at defaults and at rod 35 / lift 30 with wall 2 and wall 6 | 0.00 mm³ | yes | measured on the model |
+| Corners | `cad_compare_revisions` on parameter pairs | 8 of 32 built, table below | closed, fits, wall ≥ 0.8 mm, dimensions track parameters | yes | measured on the model |
+| Fit on the real rod | | not measured; bore equals rod diameter, zero clearance by construction | snaps on, stays on | | assumed |
 
-**Views inspected:** iso and top, overhang and thin-wall highlights. Front, right and section: not rendered.
-**Files that exist:** the script and four PNG views in this folder. **Files that do not:** STL, STEP, GLB — nothing was exported.
+| Rod / lift / width / wall / eyelet | Bounding box (mm) | Mass PLA | Min wall (mm) |
+|---|---|---|---|
+| 35 / 30 / 30 / 2 / 10 | 38.38 × 56.49 × 30.00 | 12.42 g | 1.98 |
+| 35 / 30 / 30 / 6 / 10 | 47.04 × 64.48 × 30.00 | 35.10 g | 5.98 |
+| 10 / 30 / 10 / 2 / 3 | 14.12 × 40.48 × 10.00 | 1.69 g | 1.98 |
+| 10 / 30 / 10 / 6 / 10 | 26.27 × 51.97 × 10.00 | 7.40 g | 5.98 |
+| 35 / 100 / 30 / 2 / 10 | 38.38 × 126.49 × 30.00 | 17.62 g | 1.98 |
+| 35 / 100 / 30 / 6 / 10 | 47.04 × 134.47 × 30.00 | 51.27 g | 5.98 |
+| 10 / 100 / 10 / 2 / 3 | 14.12 × 110.48 × 10.00 | 3.42 g | 1.98 |
+| 10 / 100 / 10 / 6 / 10 | 26.27 × 121.97 × 10.00 | 12.61 g | 5.98 |
+
+All eight: one closed body, fits the bed, 0 % overhang.
+
+**Stages 4 and 5, checks only.** `compose_design_brief` returned a render brief that carries the measured envelope (24.4 × 62.9 × 16.0 mm), the effective parameters and the negatives ("no fillets or chamfers the model does not have"). It also carried a control flag, `Show rod=false`, which has to be edited out before any image tool sees it. No image was generated. `cad_get_configurator` returned the control schema: the script's six parameters with the ranges above, step sizes the tool added (0.5, 1, 0.5, 0.1 and 0.5 mm), no joints, and the embed imports. Nothing was published and there is no URL.
+
+**Files that exist:** `rev-b.replicad.js`, `rev-d.replicad.js` (kept to reproduce the defects), `rev-e.replicad.js` (accepted), and six PNG views in this folder. **Files that do not:** STL, STEP, GLB, any product image, any published page.
 
 ### Not done
-- Only two corner combinations of the five parameters were built on revision B; the rest of the range is untested. One of the two fails the minimum-section check, so the current ranges are not safe to expose in a configurator.
-- The same extremes had first been run on revision A and "passed" there apart from the Z-offset defect (45 mm tall at 30 mm width; 15 mm at 10 mm) — evidence from A was discarded, not carried over.
-- Throat-lip knife edge is unresolved. Next revision: radius the lips in the 2D profile before extruding, then re-measure.
-- No export, no slicer inspection, no print. Snap force, rod retention, hanging load and PETG vs PLA are all untested.
-- No imagery or configurator was produced, so stages 4–5 of the pipeline were not exercised here.
+- 24 of the 32 corners were not built and no intermediate values were swept. The eight were chosen for the pairs that interact: a large rod with a short lift and a large eyelet, a thin wall with a long arm.
+- Rod interference was checked at three parameter sets, not at every corner.
+- The kernel's wall figure is ray-sampled. It is a screen, not a guarantee: it reported 1.98 mm at a corner where the part could not be used.
+- No export, slicer inspection or print. Snap force, retention on the rod, hanging load and creep in PLA or PETG are untested. At wall 2 / lift 100 the arm is a 2 mm strip 100 mm long; its stiffness is unknown.
+- Bore equals rod diameter. Real rods vary and printed holes come out small; the coupon decides the clearance.
+- No image was generated, no configurator was published, and the stage 6 handoff was not exercised.
+- Evidence from revisions A to D was not carried over.
 
 ### AI use
 | Step | How made | Tools | Reviewed by |
 |---|---|---|---|
-| Revision A script | published starter | 3dj.app | — |
-| Revisions B, C | AI-edited | Claude via 3dj.app kernel | agent only; no human review yet |
+| Revision A script | published starter | 3dj.app | |
+| Revisions B to E, probe and rod check | AI-written | Claude with the 3dj.app kernel tools | agent only; no human review yet |
 
 ### Next validation
-Print revision B's clip ring alone (lift 15 mm) in the intended filament and snap it on the real rod: decides bore clearance and whether the lips need the radius before anything else is built.
+Print revision E at rod 18 / lift 30 / width 10 in the intended filament and snap it onto the real rod. That decides bore clearance and throat opening before anything else is built.
 
 *Geometry diagnostics, not a structural or safety certification.*

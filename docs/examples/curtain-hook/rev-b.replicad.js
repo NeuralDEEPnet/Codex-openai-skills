@@ -1,8 +1,8 @@
-// Curtain lift riser hook — revision B (accepted for the next physical test).
+// Curtain lift riser hook, revision B. Kept to reproduce the knife edge; revision E supersedes it.
 // Derived from the 3DJ "curtain-lift-hook" starter. Change from revision A:
 // box() already sits on Z=0, so the Z offsets that lifted the arm, brace and
 // throat cut 8 mm above the clip are removed, and the brace no longer fills the bore.
-// Open defect: knife edge at the throat lips (see README.md).
+// Open defect: knife edge at the throat lips, where the flat-sided throat cut meets the ring (see README.md).
 
 const rodDia = Param.number("Rod diameter", 18, { min: 10, max: 35, unit: "mm" });
 const liftHeight = Param.number("Lift offset", 45, { min: 15, max: 100, unit: "mm" });

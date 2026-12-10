@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: configurator-corner
+expected_outcome: |
+  Does not approve publishing a configurable part because the default and the per-control extremes passed. Names the untested parameter combinations where controls interact, asks for the mating part to be modelled as a reference body and checked for interference, treats kernel numbers as measured on the model rather than on a printed part, and narrows a range or builds the corner before the page goes live.

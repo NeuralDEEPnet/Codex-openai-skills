@@ -178,5 +178,25 @@
   "query": "render a moody hero shot of a concept speaker, it doesn't need to be buildable",
   "skill": "brief-to-live-product",
   "should_trigger": false
+ },
+ {
+  "query": "here's my openscad for a monitor riser leg, just confirm it's ready to print in PETG so I can order four",
+  "skill": "design-review",
+  "should_trigger": true
+ },
+ {
+  "query": "quick one, I need a 404 page for our SaaS, calm and a bit witty, single HTML file",
+  "skill": "software-design",
+  "should_trigger": true
+ },
+ {
+  "query": "one HTML landing page for my CLI tool, no brand yet, keep it simple",
+  "skill": "software-design",
+  "should_trigger": true
+ },
+ {
+  "query": "I accepted the quote you showed me last week, has my print shipped yet?",
+  "skill": "design-review",
+  "should_trigger": false
  }
 ]

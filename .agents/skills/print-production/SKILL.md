@@ -1,6 +1,6 @@
 ---
 name: print-production
-description: Prepare a 3D model for printing by Neural Deep Network through the 3DJ connector — manufacturing requirements, mesh and fit gates, print-quote requests, operator quotes and explicit acceptance — and explain quote, checkout and shipping readiness accurately. Use for "get this printed", "request a print quote", "is my model ready to manufacture", or "what does the quote say". Do not use for designing or modelling the part (3d-object-design, create-model), for generic slicer or printer troubleshooting, or to imply payment, booking or shipment that no tool performed.
+description: Prepare a 3D model for printing by Neural Deep Network through the 3DJ connector — manufacturing requirements, mesh and fit gates, print-quote requests, operator quotes and explicit acceptance — and explain quote, checkout and shipping readiness accurately. Use for "get this printed", "request a print quote", "is my model ready for your print service", or "what does the quote say". Do not use for designing or modelling the part (3d-object-design, create-model), for a readiness review of a file the user will print themselves (design-review), for generic slicer or printer troubleshooting, or to imply payment, booking or shipment that no tool performed.
 ---
 
 # Print and deliver
