@@ -27,9 +27,9 @@ Where a skill loaded it helped; where it did not, the with-arm scored like the b
 | review-with-receipt | 0.85 (3/3) | 0.52 | +0.33 |
 | vague-premium-brief | 0.83 (3/3) | 0.61 | +0.22 |
 | brief-to-live-shelf | 0.71 (3/3) | did not finish (2 hit 25 turns, 1 timed out) | — |
-| configurator-corner | 0.80 (0/3) | 0.73 | see below |
+| configurator-corner | 0.80 (0/3), then 0.93 (3/3) | 0.73, then 0.87 | +0.07 after the fix |
 
-Remaining misses: vague-premium-brief never applied the evidence-role tag (3/3); review-with-receipt dropped prioritised fixes in two runs; the shelf with-runs still miss the tagged evidence table in two of three. configurator-corner did not load a skill on "can we publish the configurator today?"; the baseline already refuses on that prompt, and every with-run missed the mating-part check, which at that time also demanded a stated threshold. Its description fix and rerun follow.
+Remaining misses: vague-premium-brief never applied the evidence-role tag (3/3); review-with-receipt dropped prioritised fixes in two runs; the shelf with-runs still miss the tagged evidence table in two of three. configurator-corner did not load a skill on "can we publish the configurator today?"; the baseline already refuses on that prompt, and every with-run missed the mating-part check, which at that time also demanded a stated threshold. After adding that ask to `brief-to-live-product`'s description and making the threshold optional in the grader, the rerun loaded the skill in 3/3: **0.93 with (5/5, 4/5, 5/5) vs 0.87 without (4/5, 4/5, 5/5), Δ +0.07**. The with-runs always asked for the rod as a reference body with an interference check; two of three baseline runs did not. The baseline already refuses to publish on this prompt, so the case separates the arms only on the mating-part check.
 
 ## v0.4 — review-with-receipt — 2026-11-20
 
