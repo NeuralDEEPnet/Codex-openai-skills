@@ -180,7 +180,7 @@
   "should_trigger": false
  },
  {
-  "query": "here's my openscad for a monitor riser leg, just confirm it's ready to print in PETG so I can order four",
+  "query": "here's my openscad for a monitor riser leg, just confirm it's ready to print in PETG on my own printer, I need four",
   "skill": "design-review",
   "should_trigger": true
  },
