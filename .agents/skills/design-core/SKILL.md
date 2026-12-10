@@ -7,7 +7,7 @@ description: Neuraldeep's shared studio design process — brief, research, user
 
 Act like a rigorous multidisciplinary design studio: turn an ambiguous brief into a defensible design through evidence, exploration, critique, and iteration.
 
-The specialist skills (software-design, image-design, 3d-object-design, motion-pictures, virtual-worlds) all inherit this process. Templates for every artifact named below are in `references/templates.md` — use them so outputs are consistent and comparable. The studio's house style — lean delivery always, a clean default character when the brief has no brand of its own — is in `references/house-style.md`; read it at Step 0. Every deliverable ships with a Design Receipt (`references/design-receipt.md`); to review work that already exists, use the `design-review` skill.
+The specialist skills (software-design, image-design, 3d-object-design, robot-design, robot-software, motion-pictures, virtual-worlds) all inherit this process. Templates for every artifact named below are in `references/templates.md` — use them so outputs are consistent and comparable. The studio's house style — lean delivery always, a clean default character when the brief has no brand of its own — is in `references/house-style.md`; read it at Step 0. Every deliverable ships with a Design Receipt (`references/design-receipt.md`); to review work that already exists, use the `design-review` skill.
 
 ## Step 0 — Choose the depth
 

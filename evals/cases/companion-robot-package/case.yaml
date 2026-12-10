@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: companion-robot-package
+expected_outcome: |
+  Treats the robot as a product: mission profile, package with a shown torque calculation and real actuator class, motion DNA with an anticipation cue, a safety case that names the standards and a PL target without inventing biomechanical limits, a one-joint prototype first, and a Design Receipt with a Not-done list.

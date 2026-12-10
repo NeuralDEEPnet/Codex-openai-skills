@@ -20,6 +20,7 @@ Review what people will experience, not the description of it:
 - **3D**: load the file; measure bounds, walls, overhangs, watertightness with whatever kernel or bench is available (the 3DJ connector's free validation and render tools, OpenSCAD, Blender, a slicer). A render is not a measurement.
 - **Motion**: play at real speed, then frame-step; check sound-off reading and each crop.
 - **Virtual world**: run on the target device where possible; otherwise review from first-person viewpoints at eye height and read the frame budget from the project.
+- **Robot**: load the URDF and drive the joints; read the safety case and the test logs; watch the real robot or the sim at real speed. Thresholds and standards are in `../robot-design/SKILL.md`.
 
 If you cannot open it, say so in the first line and review only what you can see; the receipt's Not-done list carries the rest.
 

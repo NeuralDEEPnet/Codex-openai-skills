@@ -18,6 +18,7 @@ The core defines the shared process, research standards, maturity gates, critiqu
 - Image Design
 - 3D Object Design
 - Motion Pictures
+- Robot Design and Robot Software
 - Virtual Worlds
 
 Each specialist owns its medium-specific craft while inheriting the same core process.

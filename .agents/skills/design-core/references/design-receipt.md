@@ -13,7 +13,7 @@ Specification: **Neuraldeep Design Receipt v1** (2026-11). It extends the 3DJ De
 3. **Every fact carries its confidence.** Use one of: `measured` (instrument, formula, kernel, or test), `observed` (seen on a real render, print, playback, or device), `inferred` (reasoned from conventions or references), `assumed` (unverified; awaiting confirmation). Never upgrade a label to make the receipt look stronger.
 4. **Every important decision traces to something.** A user need, a constraint, or a DNA principle. A decision that traces to nothing is taste; say so.
 5. **Research keeps its tags.** `[evidence] [opinion] [trend] [inspiration] [inference]` from design-core carry through into the receipt, with sources and dates. No invented users, quotes, analytics, or test results, ever.
-6. **AI use is disclosed per artifact**, in plain words: which steps were AI-generated, AI-assisted, or human-made; which models or tools; what a person reviewed. This is a factual statement for the client's own disclosure duties, not a legal opinion.
+6. **AI use is disclosed per artifact**, in plain words: which steps were AI-generated, AI-assisted, or human-made; which models or tools; what a person reviewed. Use the EU transparency Code of Practice vocabulary where it fits (`AI GENERATED`, `AI MODIFIED`, or none) and say whether provenance metadata (C2PA Content Credentials) is attached and preserved. This is a factual statement for the client's own disclosure duties under the AI Act's Article 50, not a legal opinion.
 7. **Say what would change the verdict.** One line: the evidence that would overturn the main decision.
 
 ## The receipt
@@ -22,7 +22,7 @@ Use this layout. Delete rows that genuinely do not apply; keep "Not done" and "A
 
 ```markdown
 ## Design Receipt — <artifact name> — <date>
-**Spec:** Neuraldeep Design Receipt v1 · **Depth:** Rapid | Standard | Full · **Medium:** software | image | 3D object | motion | virtual world | multi
+**Spec:** Neuraldeep Design Receipt v1 · **Depth:** Rapid | Standard | Full · **Medium:** software | image | 3D object | robot | motion | virtual world | multi
 
 ### Artifact
 | Item | Value |
@@ -65,7 +65,7 @@ A machine-readable twin (`receipt.json`) uses the same section names as keys; ke
 
 Starting points. Thresholds come from the specialist skills; a receipt may add checks, never silently drop these.
 
-**Software**
+**Software** (target WCAG 2.2 AA as the EN 301 549 v4.1.1 baseline; note in the receipt that v4.1.1's Official Journal citation was still pending in 2026-12 and v3.2.1 remains the cited edition)
 - Text contrast per role per theme (WCAG 2.x formula); UI component and focus contrast ≥ 3:1
 - Pointer targets (≥ 24 × 24 CSS px; 44 × 44 on touch)
 - Keyboard path through the key flow; visible focus
@@ -99,6 +99,14 @@ Starting points. Thresholds come from the specialist skills; a receipt may add c
 - Reads with sound off; captions present
 - Reduced-motion alternative exists and was viewed
 - Played at real speed on target device? Which crops (16:9, 1:1, 9:16) were checked?
+
+**Robot** (see `../../robot-design/SKILL.md` and `../../robot-software/SKILL.md`)
+- Joint torques and speeds: computed vs measured, with the safety factor
+- Mass, centre of mass, tip-over margin; runtime per charge measured
+- Safety case table present; standards named with clauses still unverified
+- Stop chain tested (button, software hang, network loss)
+- Policy success rate with trial count; sim-to-real gap on the same metric
+- Data recorded: what, of whom, stored where
 
 **Virtual world**
 - Frame time against platform budget (e.g. 72–90 Hz → 11–14 ms), measured where and how

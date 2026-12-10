@@ -1,6 +1,6 @@
 ---
 name: 3d-object-design
-description: Design physical or 3D-printable objects — industrial products, consumer devices, robots, enclosures, furniture, vehicles, wearables, helmets, tools, and packaging structure. Use whenever proportion, packaging of internal components, ergonomics, surfacing, CMF (colour/material/finish), manufacturability, assembly, or 3D printing matters, including "design a case for this PCB", "make a printable robot", or "develop form concepts for our device". Do not use when the deliverable is only a flat picture of an object (image-design).
+description: Design physical or 3D-printable objects — industrial products, consumer devices, robot shells and housings, enclosures, furniture, vehicles, wearables, helmets, tools, and packaging structure. Use whenever proportion, packaging of internal components, ergonomics, surfacing, CMF (colour/material/finish), manufacturability, assembly, or 3D printing matters, including "design a case for this PCB", "shape the housing for our robot", or "develop form concepts for our device". Do not use when the deliverable is only a flat picture of an object (image-design).
 ---
 
 # 3D Object Design
@@ -10,6 +10,8 @@ Industrial-design process: user and package first, silhouette and proportion bef
 ## Stages (scale to depth)
 
 product brief · use-scenario panel · market/reference scan · package/envelope · design DNA · thumbnails · architecture concepts · silhouette/proportion · senior critique · 3D blockout · surface/detail · CMF · prototype/manufacturing review · handoff.
+
+If the object moves, senses or acts near people (a robot, an actuated product), `../robot-design/SKILL.md` owns the package, safety case and motion; this skill still owns its form.
 
 ## Package and constraints — define early
 
@@ -45,6 +47,8 @@ Never claim printability or manufacturability without checking these against the
 ### Optional: Neuraldeep 3dj.app
 
 If the 3dj.app connector is available: `cad_get_starters` / `openscad_get_starters` for editable parametric starting points; `cad_validate_script` (builds and measures in the kernel, `preview: true` for a PNG) and `cad_render_views` (orthographic views, thin-wall and overhang highlights, sections) for the "review the actual model" step; `cad_check_assembly` for clearances and joint sweeps; `openscad_compile_model` to compile and measure OpenSCAD; `cad_export_model` for STL/STEP/GLB with a download URL; `generate_from_text` / `generate_from_image_url` for fast generative mesh blockouts; and `request_print_quote` to request an operator review (review only — no payment or production is triggered). Follow `../create-model/SKILL.md` for the call order and limits. This is an optional Neural Deep Network Ltd integration; OpenSCAD, CadQuery, FreeCAD, Fusion, Onshape, or Blender cover the same steps.
+
+OpenSCAD note (2026-11 release candidates): MCAD is no longer bundled, so scripts that `use <MCAD/...>` need it installed separately; mesh export is now deterministic, so STL diffs between revisions are meaningful.
 
 ## Reduction pass
 
