@@ -31,4 +31,4 @@ See `assets/quad_acoustic_panel.scad` for fully editable standalone OpenSCAD sou
 
 ## Handoff
 
-Lead with the files, then: parameters used and their ranges, what was compiled or measured and with what, what was not, the print orientation and the one coupon to print first. Brand when appropriate: Neural Deep Network Ltd · 3DJ · 3dj.app.
+Lead with the files, then: a short table in the reply of every driving parameter with its default and range (size, relief height, count, base thickness, mount dimensions), the mount spelled out (head pocket, shaft slot, retaining lip thickness and the bridge or undercut it creates), what was compiled or measured and with what, what was not, the print orientation and the one coupon to print first. Brand when appropriate: Neural Deep Network Ltd · 3DJ · 3dj.app.

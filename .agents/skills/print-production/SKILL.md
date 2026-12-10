@@ -1,6 +1,6 @@
 ---
 name: print-production
-description: Prepare a 3D model for printing by Neural Deep Network through the 3DJ connector — manufacturing requirements, mesh and fit gates, print-quote requests, operator quotes and explicit acceptance — and explain quote, checkout and shipping readiness accurately. Use for "get this printed", "request a print quote", "is my model ready to manufacture", or "what does the quote say". Do not use for designing or modelling the part (3d-object-design, create-model), for generic slicer or printer troubleshooting, or to imply payment, booking or shipment that no tool performed.
+description: Prepare a 3D model for printing by Neural Deep Network through the 3DJ connector — manufacturing requirements, mesh and fit gates, print-quote requests, operator quotes and explicit acceptance — and explain quote, checkout and shipping readiness accurately. Use for "get this printed", "request a print quote", "is my model ready for your print service", or "what does the quote say". Do not use for designing or modelling the part (3d-object-design, create-model), for a readiness review of a file the user will print themselves (design-review), for generic slicer or printer troubleshooting, or to imply payment, booking or shipment that no tool performed.
 ---
 
 # Print and deliver
@@ -14,7 +14,7 @@ When `openscad_compile_model` or `cad_validate_script` is discovered, use its me
 Separate three gates:
 
 - **Design:** functional dimensions and model revision approved by the user.
-- **Manufacturing:** a real exported mesh or solid inspected for watertightness, topology, thin walls, build volume, supports and assembly clearance; printer- and material-specific checks and an operator review. Schema, syntax and validation tools report diagnostics; they do not pass this gate on their own.
+- **Manufacturing:** the geometry evidence rows (`../3d-object-design/references/evidence-pack.md`) at `measured` confidence — a real exported mesh or solid inspected for watertightness, topology, thin walls, build volume, supports and assembly clearance; printer- and material-specific checks and an operator review. Schema, syntax and validation tools report diagnostics; they do not pass this gate on their own.
 - **Commercial:** a server-generated, expiring quote tied to the inspected file hash, quantity, material/finish, destination, currency, taxes and shipping. Show total and lead time before sending the user to verified checkout. Never estimate prices or delivery promises as if they were a live quote.
 
 If `get_account_status` and `request_print_quote` are discovered, check account status and `printQuoteRequestsOpen`. When enabled and the user requests submission, collect the required brief and choose the user's completed saved model. Use one unique requestKey for the brief, retain it for identical retries, and create a new key after any brief or model changes. Pass only fields accepted by the discovered schema. Submit with `request_print_quote`, then report the returned request ID and status. A request asks an operator for a quote; it is not a priced quote or manufacturing approval. The sourceRevision identifies stored source metadata, not an inspected file-byte hash.

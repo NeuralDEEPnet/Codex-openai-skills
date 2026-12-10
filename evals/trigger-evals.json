@@ -203,5 +203,45 @@
   "query": "write a python script to parse this CSV of joint angles",
   "skill": "robot-software",
   "should_trigger": false
+ },
+ {
+  "query": "I've got an idea for a wall-mounted headphone hook — I want the printable model, some nice product shots and a page where people can tweak the size",
+  "skill": "brief-to-live-product",
+  "should_trigger": true
+ },
+ {
+  "query": "take our modular planter from sketch to a live configurator with renders that actually match the CAD",
+  "skill": "brief-to-live-product",
+  "should_trigger": true
+ },
+ {
+  "query": "render a moody hero shot of a concept speaker, it doesn't need to be buildable",
+  "skill": "brief-to-live-product",
+  "should_trigger": false
+ },
+ {
+  "query": "here's my openscad for a monitor riser leg, just confirm it's ready to print in PETG on my own printer, I need four",
+  "skill": "design-review",
+  "should_trigger": true
+ },
+ {
+  "query": "quick one, I need a 404 page for our SaaS, calm and a bit witty, single HTML file",
+  "skill": "software-design",
+  "should_trigger": true
+ },
+ {
+  "query": "one HTML landing page for my CLI tool, no brand yet, keep it simple",
+  "skill": "software-design",
+  "should_trigger": true
+ },
+ {
+  "query": "I accepted the quote you showed me last week, has my print shipped yet?",
+  "skill": "design-review",
+  "should_trigger": false
+ },
+ {
+  "query": "our printable hook configurator passed every check at the defaults and the min and max values, can we publish it today?",
+  "skill": "brief-to-live-product",
+  "should_trigger": true
  }
 ]

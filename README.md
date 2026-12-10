@@ -99,7 +99,7 @@ Templates for every artifact live in `.agents/skills/design-core/references/temp
 
 ## Status
 
-**v0.3.1 — print path inspected** (see [CHANGELOG.md](CHANGELOG.md))
+**v0.6.0 — one geometry behind everything** (see [CHANGELOG.md](CHANGELOG.md))
 
 Depth modes, templates, concrete accessibility/manufacturing/comfort checks, explicit skill chaining, and graded evals. In a Sonnet A/B run, v0.2 passed 100% of graded checks vs 70% for v0.1 — see [docs/EVAL-RESULTS.md](docs/EVAL-RESULTS.md). The portable plugin includes the full canonical skill set. Next: worked examples and more graded cases.
 
@@ -113,7 +113,7 @@ See [LICENSE](LICENSE).
 
 ## Installable plugin
 
-Run `python scripts/build_plugin.py` to validate the source and build `dist/neuraldeep-design-studio-0.5.0.zip`. Import the package using a host that supports Agent Plugins 1.0. Repository-local Codex use continues through `.agents/skills`. The portable package contains all canonical skills under `skills/`; no paid service or MCP server is required.
+Run `python scripts/build_plugin.py` to validate the source and build `dist/neuraldeep-design-studio-0.6.0.zip`. Import the package using a host that supports Agent Plugins 1.0. Repository-local Codex use continues through `.agents/skills`. The portable package contains all canonical skills under `skills/`; no paid service or MCP server is required.
 
 GitHub Actions validates and packages each push and pull request. The validator checks skill frontmatter and description length, every relative reference inside the skills, and the eval layout (cases, graders, tasks, and a trigger query for every skill). This checks structure, not design performance. Run the behavioral prompts in `evals/tasks.jsonl` and record evidence separately.
 
@@ -129,5 +129,8 @@ Public under `.agents/skills/`:
 - **parametric-printable-surfaces** — parametric relief panels and wall tiles, including a 160 mm PETG quad-tile OpenSCAD source.
 - **create-model** — 3DJ prompt-to-model, OpenSCAD compile-and-measure, and parametric CAD with views, assembly checks and STL/STEP/GLB export (live actions need the connector; without it the skill hands over portable source).
 - **print-production** — mesh, print and quote-readiness checks.
+- **brief-to-live-product** — one brief to measured CAD, geometry evidence, renders and a turnaround derived from the real geometry, and a live configurator, with a gate between each stage.
+
+A worked example with real kernel measurements, including a rejected revision, is in [docs/examples/curtain-hook](docs/examples/curtain-hook/README.md). For physical parts, the receipt's geometry rows are filled per the **evidence pack** (`.agents/skills/3d-object-design/references/evidence-pack.md`): each row names the tool behind it and carries the receipt's confidence label.
 
 These openly available skills are usable with Codex or other compatible agents. The ChatGPT plugins themselves require separate directory submission, review and approval. Connecting an MCP backend requires account authorization where applicable.

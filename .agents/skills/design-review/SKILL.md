@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Review an existing design and return a Design Receipt — a six-lens critique plus measured checks, traceability, a not-done list, and an AI-use disclosure. Use when someone shares something already made (a URL, screenshot, Figma or Canva export, HTML, image, STL/STEP, video, or a prototype from any AI design tool) and asks "is this good", "review this", "audit this", "critique our landing page", "is this printable", "can we ship this", or needs evidence for a client, an accessibility obligation, or an AI-transparency disclosure. Do not use to create new work from a brief (use the specialist skills) or for a purely mechanical fix with no judgement involved.
+description: Review an existing design and return a Design Receipt — a six-lens critique plus measured checks, traceability, a not-done list, and an AI-use disclosure. Use when someone shares something already made (a URL, screenshot, Figma or Canva export, HTML, image, STL/STEP, OpenSCAD or CAD code, video, or a prototype from any AI design tool) and asks "is this good", "review this", "audit this", "critique our landing page", "is this printable", "confirm it's ready to print", "check my model before I print it", "can we ship this", or needs evidence for a client, an accessibility obligation, or an AI-transparency disclosure. Use it even when the user only wants a quick yes: a readiness check is a review. Do not use to create new work from a brief (use the specialist skills), to request or accept a print quote or order prints through the Neural Deep service (print-production), or for a purely mechanical fix with no judgement involved.
 ---
 
 # Design Review
@@ -17,7 +17,7 @@ Review what people will experience, not the description of it:
 
 - **Web / UI**: fetch or open the page; render at 375, 768, 1440 px if a browser is available; read the DOM for semantics, states, focus order. Screenshots alone: say so.
 - **Image**: view at final size and at the smallest use (≈ 150 px); check every required crop.
-- **3D**: load the file; measure bounds, walls, overhangs, watertightness with whatever kernel or bench is available (the 3DJ connector's free validation and render tools, OpenSCAD, Blender, a slicer). A render is not a measurement.
+- **3D**: load the file; measure bounds, walls, overhangs, watertightness with whatever kernel or bench is available (the 3DJ connector's free validation and render tools, OpenSCAD, Blender, a slicer). A render is not a measurement. Fill the geometry rows per `../3d-object-design/references/evidence-pack.md`; if nothing could be built here, the answer to "is it ready" is "not verified", with the values you can read off the source labelled `inferred`, the mating dimensions `assumed`, and the one build or coupon that would settle it.
 - **Motion**: play at real speed, then frame-step; check sound-off reading and each crop.
 - **Virtual world**: run on the target device where possible; otherwise review from first-person viewpoints at eye height and read the frame budget from the project.
 - **Robot**: load the URDF and drive the joints; read the safety case and the test logs; watch the real robot or the sim at real speed. Thresholds and standards are in `../robot-design/SKILL.md`.

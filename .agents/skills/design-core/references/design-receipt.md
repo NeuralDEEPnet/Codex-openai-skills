@@ -89,7 +89,7 @@ Starting points. Thresholds come from the specialist skills; a receipt may add c
 - Minimum wall vs process (FDM: 0.8 mm nozzle-safe, 1.2 mm recommended); overhangs vs 45°
 - Build envelope fit (e.g. 220 × 220 × 250 mm) with orientation
 - Assembly: interference volume (0.00 mm³ gate), minimum clearance, joint sweeps
-- Dimension confidence: measured ± 0.15 mm · observed ± 0.35 mm · inferred ± 0.80 mm · assumed
+- Dimension confidence for real-world dimensions the design depends on: measured ± 0.15 mm · observed ± 0.35 mm · inferred ± 0.80 mm · assumed. Kernel output is "measured on the model", not a measurement of the printed part
 - Export format and provenance (ISO 10303-21 STEP, binary STL, GLB)
 - Fit coupon printed? Physical test? If not, say so
 

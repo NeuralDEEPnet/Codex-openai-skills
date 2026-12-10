@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-design-studio",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Evidence-led multidisciplinary design from brief to verified output, delivered lean and clean with a Design Receipt on every deliverable: software, images, industrial objects, robots, motion and virtual worlds.",
   "author": {
     "name": "Neural Deep Network Ltd"
