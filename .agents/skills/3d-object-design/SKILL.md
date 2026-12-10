@@ -64,4 +64,6 @@ Critique the model or render from several views — front, side, top (orthograph
 
 ## Handoff
 
-Model or spec plus the **evidence pack** (`references/evidence-pack.md`: every value tagged [measured], [assumed] or [untested], with the tool behind each measured one; ship it with rows marked "not run" rather than omit it), and: key dimensions, internal package assumptions, part list and split, material/finish intent, production assumptions, unresolved engineering risks, and the recommended next prototype (e.g. "FDM fit test of the battery bay and snap-fit before surfacing").
+Model or spec plus: key dimensions, internal package assumptions, part list and split, material/finish intent, production assumptions, unresolved engineering risks, and the recommended next prototype (e.g. "FDM fit test of the battery bay and snap-fit before surfacing").
+
+Attach the Design Receipt (`../design-core/references/design-receipt.md`) with the measured geometry, gates and dimension confidence labels, the Not-done list, and the AI-use disclosure. For geometry, fill the receipt's 3D checks from `references/evidence-pack.md`: each row names the tool behind it, and rows no tool produced are marked "not run" and repeated under Not done.

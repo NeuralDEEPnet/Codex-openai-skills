@@ -5,7 +5,7 @@ description: Take one physical-product brief all the way to a live, shareable pr
 
 # Brief to live product
 
-One brief, four linked artifacts, one geometry as the source of truth. The failure this skill prevents: renders that show a product the CAD cannot build, and a product page that promises what neither delivers. Every downstream artifact is derived from the measured model, never from the prompt that preceded it.
+One brief, four linked artifacts and one Design Receipt, one geometry as the source of truth. The failure this skill prevents: renders that show a product the CAD cannot build, and a product page that promises what neither delivers. Every downstream artifact is derived from the measured model, never from the prompt that preceded it.
 
 Before starting, read `../design-core/SKILL.md` (depth, lean delivery, reduction pass) and `../3d-object-design/SKILL.md` (package, DNA, architectures). Use `../design-director/SKILL.md` if the launch also needs an app, a world or a campaign beyond the product itself. State the depth in one line; Standard is the default for this pipeline.
 
@@ -15,10 +15,10 @@ Before starting, read `../design-core/SKILL.md` (depth, lean delivery, reduction
 |---|---|---|---|
 | 1 | Brief and DNA | brief, hypothesis user panel, shared DNA with anti-principles, package and constraints | the DNA can reject an attractive design; dimensions and process are stated or flagged as assumed |
 | 2 | Parametric geometry | editable script with named, bounded parameters; 2–3 architectures at blockout, one developed | it builds; views were actually looked at |
-| 3 | Evidence pack | the table in `../3d-object-design/references/evidence-pack.md` | every value is tagged [measured] / [assumed] / [untested]; no blocking defect (open mesh, interference, wall under process minimum, does not fit the bed) |
+| 3 | Geometry evidence | the receipt's 3D checks, filled per `../3d-object-design/references/evidence-pack.md` | every row carries a confidence label (measured / observed / inferred / assumed) and the tool behind it; untested claims are in Not done; no blocking defect (open mesh, interference, wall under process minimum, does not fit the bed) |
 | 4 | Imagery from the geometry | product stills and a short turnaround, briefed from the built model's real proportions, parts and dimensions | each image is checked against the model views: same part count, proportions, openings; mismatches are regenerated or labelled "concept, not the product" |
 | 5 | Live configurator | an interactive page whose controls are the script's own parameters and ranges | every control maps to a real parameter; extreme values were built and still pass stage 3's blocking checks |
-| 6 | Handoff | links and files, evidence pack, what is not verified, one next step | — |
+| 6 | Handoff | links and files, the Design Receipt (`../design-core/references/design-receipt.md`) covering all four artifacts, one next step | the Not-done list and AI-use disclosure are filled |
 
 Run the stages in order. A change after stage 2 (a new dimension, a different split) re-runs stage 3 before any image or page is updated — imagery and configurator never lead the geometry. Targeted revisions stay targeted: re-run only the stages downstream of what changed.
 
@@ -26,13 +26,13 @@ Run the stages in order. A change after stage 2 (a new dimension, a different sp
 
 **2 — Geometry.** Prefer code-parametric CAD (Replicad/OpenCascade, OpenSCAD, CadQuery) over text-to-mesh for anything with real dimensions. Parameters carry names a customer would understand, defaults, and ranges that cannot break the part: couple them (a width slider cannot exceed the bed; a wall cannot drop below the process minimum).
 
-**3 — Evidence.** Fill the pack from tool output, not from intent. If nothing was built in this environment, say so, leave measured rows "not run", and stop the pipeline here with the build as the one next step — do not generate imagery of an unbuilt part and call it the product.
+**3 — Evidence.** Fill the rows from tool output, not from intent. A dimension read off the script is `inferred`, not `measured`. If nothing was built in this environment, say so, leave those rows "not run", and stop the pipeline here with the build as the one next step — do not generate imagery of an unbuilt part and call it the product.
 
 **4 — Imagery.** Write the render brief from the model: overall size, part list, material and finish from the DNA, a reference view rendered from the geometry, and negatives for anything the model does not have (no extra buttons, no legs, no logo). Follow `../image-design/SKILL.md` for composition and critique and `../motion-pictures/SKILL.md` for the turnaround; one subject, one light, nothing looping without purpose. Generated imagery is an interpretation: say which images were checked against the model views and which were not.
 
 **5 — Configurator.** The page is software: follow `../software-design/SKILL.md` for states, accessibility and the real-render check, and `../interactive-3d-print-design/SKILL.md` for the knob-to-parameter map. A 2D preview is labelled conceptual; a download button only exists if an export is wired to it.
 
-**6 — Handoff.** Lead with the links and files. Then: evidence pack, the image-versus-model check, the parameter table, what was not rendered, built, measured or tested, and one next step — usually the first physical test named in the pack.
+**6 — Handoff.** Lead with the links and files. Then one Design Receipt for the whole product: the geometry checks, the image-versus-model check as a check row per image, the parameter table, the Not-done list (what was not rendered, built, measured or tested), the AI-use disclosure for imagery and film, and one next step — usually the first physical test.
 
 ## Tools
 

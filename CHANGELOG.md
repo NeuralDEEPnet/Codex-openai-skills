@@ -1,11 +1,17 @@
 # Changelog
 
-## v0.4.0 — One geometry behind everything — 2026-11-20
+## v0.5.0 — One geometry behind everything — 2026-12-10
 
 - **New skill `brief-to-live-product`**: one physical-product brief carried through six gated stages — brief and DNA, parametric geometry, evidence pack, imagery derived from the built model, live configurator, handoff. Imagery and configurator never lead the geometry; a change after the geometry stage re-runs the evidence before anything downstream updates. Optional Neuraldeep path (3dj.app build/measure/brief/configurator plus SketchMonkey stills and turnaround) and a generic path with the same gates.
-- **Evidence pack** (`3d-object-design/references/evidence-pack.md`): the standard handoff table for physical designs. Every value is tagged [measured], [assumed] or [untested] with the tool behind each measurement; it ships with rows marked "not run" rather than being omitted. Wired into the 3d-object-design handoff, create-model's result and print-production's manufacturing gate.
+- **Evidence pack** (`3d-object-design/references/evidence-pack.md`): the geometry section of the Design Receipt for physical parts. Uses the receipt's confidence labels (measured, observed, inferred, assumed), names the tool behind every measured row, marks rows "not run" rather than omitting them, and sends untested claims to the receipt's Not-done list. Wired into the 3d-object-design handoff, create-model's result and print-production's manufacturing gate.
 - **design-director**: routing row for the product-to-live-page case.
 - **Evals**: graded cases `brief-to-live-shelf` (7 checks) and `evidence-pack-bracket` (6 checks), tasks live-01…02 and evidence-01, 3 trigger queries. Structural checks pass; no behavioral run yet.
+
+## v0.4 — Design Receipts — 2026-11-20
+
+- **Design Receipt** (`design-core/references/design-receipt.md`, "Neuraldeep Design Receipt v1"): checks with method, result and threshold; decisions with traces and confidence labels; a mandatory Not-done list; tagged research; a per-artifact AI-use disclosure; one next validation. Required by every handoff.
+- **New skill `design-review`**: critique-only entry for existing work (any file, URL or AI-tool export); measures first, six lenses, prioritised fixes, review receipt without guessing provenance or claiming certification.
+- Evals: graded case `review-with-receipt`, tasks review-01…03, 5 trigger queries. Skill bodies shared with the Claude edition v0.5.0.
 
 ## v0.3.1 — Print path inspected — 2026-11-08
 

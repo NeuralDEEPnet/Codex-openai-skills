@@ -140,6 +140,31 @@
   "should_trigger": false
  },
  {
+  "query": "can you review our landing page before we ship it? here's the URL",
+  "skill": "design-review",
+  "should_trigger": true
+ },
+ {
+  "query": "client wants proof this app meets the European Accessibility Act — audit the checkout flow",
+  "skill": "design-review",
+  "should_trigger": true
+ },
+ {
+  "query": "is this bracket STL printable on my Bambu A1?",
+  "skill": "design-review",
+  "should_trigger": true
+ },
+ {
+  "query": "design a landing page for our new app",
+  "skill": "design-review",
+  "should_trigger": false
+ },
+ {
+  "query": "run axe-core on this page and paste the JSON",
+  "skill": "design-review",
+  "should_trigger": false
+ },
+ {
   "query": "I've got an idea for a wall-mounted headphone hook — I want the printable model, some nice product shots and a page where people can tweak the size",
   "skill": "brief-to-live-product",
   "should_trigger": true

@@ -9,7 +9,8 @@ The project adapts a professional industrial-design studio process to software, 
 ## Skills
 
 - **design-director** — routes a brief to the right discipline or combination of disciplines.
-- **design-core** — the shared studio methodology and maturity gates.
+- **design-core** — the shared studio methodology, maturity gates, house style and the Design Receipt.
+- **design-review** — review, audit or critique existing work and return a Design Receipt.
 - **software-design** — UX, UI, websites, apps, design systems, coded interfaces, and digital products.
 - **image-design** — still images, campaign visuals, key art, concept images, graphics, and visual storytelling.
 - **3d-object-design** — industrial/product design, physical objects, vehicles, printable objects, CMF, and form development.
@@ -37,6 +38,10 @@ Or invoke a specialist directly:
 > Use the 3d-object-design skill to develop three printable robot concepts.
 
 The skills are deliberately modular. A virtual-world brief may call software design for UI, 3D object design for assets, and motion pictures for transitions or cinematic moments.
+
+## Design Receipts
+
+Every deliverable ships with a **Design Receipt** (`.agents/skills/design-core/references/design-receipt.md`): measured checks with method and threshold, decisions traced with confidence labels, a mandatory list of what was not rendered, measured or tested, research with evidence tags and sources, and a plain-words AI-use disclosure. `design-review` produces one for work made elsewhere. A receipt is evidence, not a certification.
 
 ## House style — lean and clean
 
@@ -92,7 +97,7 @@ Templates for every artifact live in `.agents/skills/design-core/references/temp
 
 ## Status
 
-**v0.4.0 — one geometry behind everything** (see [CHANGELOG.md](CHANGELOG.md))
+**v0.5.0 — one geometry behind everything** (see [CHANGELOG.md](CHANGELOG.md))
 
 Depth modes, templates, concrete accessibility/manufacturing/comfort checks, explicit skill chaining, and graded evals. In a Sonnet A/B run, v0.2 passed 100% of graded checks vs 70% for v0.1 — see [docs/EVAL-RESULTS.md](docs/EVAL-RESULTS.md). The portable plugin includes the full canonical skill set. Next: worked examples and more graded cases.
 
@@ -106,7 +111,7 @@ See [LICENSE](LICENSE).
 
 ## Installable plugin
 
-Run `python scripts/build_plugin.py` to validate the source and build `dist/neuraldeep-design-studio-0.4.0.zip`. Import the package using a host that supports Agent Plugins 1.0. Repository-local Codex use continues through `.agents/skills`. The portable package contains all canonical skills under `skills/`; no paid service or MCP server is required.
+Run `python scripts/build_plugin.py` to validate the source and build `dist/neuraldeep-design-studio-0.5.0.zip`. Import the package using a host that supports Agent Plugins 1.0. Repository-local Codex use continues through `.agents/skills`. The portable package contains all canonical skills under `skills/`; no paid service or MCP server is required.
 
 GitHub Actions validates and packages each push and pull request. The validator checks skill frontmatter and description length, every relative reference inside the skills, and the eval layout (cases, graders, tasks, and a trigger query for every skill). This checks structure, not design performance. Run the behavioral prompts in `evals/tasks.jsonl` and record evidence separately.
 
@@ -122,8 +127,8 @@ Public under `.agents/skills/`:
 - **parametric-printable-surfaces** — parametric relief panels and wall tiles, including a 160 mm PETG quad-tile OpenSCAD source.
 - **create-model** — 3DJ prompt-to-model, OpenSCAD compile-and-measure, and parametric CAD with views, assembly checks and STL/STEP/GLB export (live actions need the connector; without it the skill hands over portable source).
 - **print-production** — mesh, print and quote-readiness checks.
-- **brief-to-live-product** — one brief to measured CAD, an evidence pack, renders and a turnaround derived from the real geometry, and a live configurator, with a gate between each stage.
+- **brief-to-live-product** — one brief to measured CAD, geometry evidence, renders and a turnaround derived from the real geometry, and a live configurator, with a gate between each stage.
 
-Every physical design hands off with an **evidence pack** (`.agents/skills/3d-object-design/references/evidence-pack.md`): each value tagged measured, assumed or untested, with the tool behind every measurement.
+For physical parts, the receipt's geometry rows are filled per the **evidence pack** (`.agents/skills/3d-object-design/references/evidence-pack.md`): each row names the tool behind it and carries the receipt's confidence label.
 
 These openly available skills are usable with Codex or other compatible agents. The ChatGPT plugins themselves require separate directory submission, review and approval. Connecting an MCP backend requires account authorization where applicable.
