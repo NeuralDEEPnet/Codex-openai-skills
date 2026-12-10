@@ -11,7 +11,23 @@ A robot is a product that moves, senses and acts near people, so the studio proc
 
 brief · task-and-user panel · mission profile · package (DOF, payload, reach, speed, power, compute, cost) · design DNA incl. motion DNA · architecture concepts · actuator and structure selection · safety case · HRI and expressive motion · senior critique · one-joint prototype · simulation · integrated prototype · test · handoff with Design Receipt.
 
-Rapid depth: brief with assumptions, package table, one architecture with rationale, actuator choice with margin, safety standards named, one-joint test plan, receipt.
+Rapid depth: brief with assumptions, mission profile table, package table, two architectures with a recommendation, actuator choice with margin, safety standards named, one-joint test plan, receipt.
+
+## Response shape (every depth)
+
+In this order, each under its own heading, tables where a table is named. A response missing any block is incomplete, however good the rest is.
+
+1. **Depth line** and the three assumptions that matter most.
+2. **Mission profile** table with these columns: task · payload · reach or travel · speed · duty cycle · who is within 1 m · runtime per charge or tethered · cost class.
+3. **Package** table: DOF and topology; per joint the worst-case load calculation written out and the named actuator with its rated figure from the datasheet; sensing; compute tier; power; mass and tip-over.
+4. **Architectures**: two or three that differ in topology or actuation, each with trade-offs, and the recommendation.
+5. **Design DNA** including the motion DNA.
+6. **Safety case** table.
+7. **Printing**: largest part dimension against the stated bed, material per part, orientation, inserts and coupons.
+8. **Prototype ladder**, one joint first.
+9. **Design Receipt** with Checks, Not done, AI use, and the non-certification line.
+
+At Rapid depth each block is a few lines; the tables stay.
 
 ## 1. Mission profile before form
 
