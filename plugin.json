@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-design-studio",
-  "version": "0.5.0",
-  "description": "Evidence-led multidisciplinary design from brief to verified output, delivered lean and clean with a Design Receipt on every deliverable: software, images, industrial objects, motion and virtual worlds.",
+  "version": "0.6.0",
+  "description": "Evidence-led multidisciplinary design from brief to verified output, delivered lean and clean with a Design Receipt on every deliverable: software, images, industrial objects, robots, motion and virtual worlds.",
   "author": {
     "name": "Neural Deep Network Ltd"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "Neuraldeep Design Studio",
         "shortDescription": "Idea to production, in no time",
-        "longDescription": "Direct a complete design workflow using composable skills. Explore distinct concepts, establish design DNA, inspect actual outputs and deliver production-aware handoffs, each with a Design Receipt: measured checks, traceability, what was not tested, and AI-use disclosure. Review existing work with design-review. Optional services remain optional.",
+        "longDescription": "Direct a complete design workflow using composable skills across software, images, physical objects, robots, motion and virtual worlds. Explore distinct concepts, establish design DNA, inspect actual outputs and deliver production-aware handoffs, each with a Design Receipt: measured checks, traceability, what was not tested, and AI-use disclosure. Review existing work with design-review. Optional services remain optional.",
         "developerName": "Neural Deep Network Ltd",
         "category": "Productivity",
         "defaultPrompt": [

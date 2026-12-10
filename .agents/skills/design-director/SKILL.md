@@ -1,6 +1,6 @@
 ---
 name: design-director
-description: Direct complex, ambiguous, or multi-medium design briefs across Neuraldeep's disciplines — software, still images, 3D/physical objects, motion, and virtual worlds. Use when a project spans more than one medium (e.g. a product plus its app, launch film, and campaign), when it's unclear which kind of design a request needs, or for launches, brand experiences, rebrands, and product ecosystems. Routes and sequences the work, keeps one design DNA, and defines handoffs. Do not use for a small single-medium task where the right specialist is already obvious.
+description: Direct complex, ambiguous, or multi-medium design briefs across Neuraldeep's disciplines — software, still images, 3D/physical objects, robots, motion, and virtual worlds. Use when a project spans more than one medium (e.g. a product plus its app, launch film, and campaign), when it's unclear which kind of design a request needs, or for launches, brand experiences, rebrands, and product ecosystems. Routes and sequences the work, keeps one design DNA, and defines handoffs. Do not use for a small single-medium task where the right specialist is already obvious.
 ---
 
 # Design Director
@@ -29,6 +29,8 @@ Choose **one primary discipline** and only the secondary disciplines that materi
 | product film, trailer, motion language | motion-pictures | image-design (style frames) |
 | one physical product taken to model + renders + live configurator | brief-to-live-product (runs the pipeline and its gates) | 3d-object-design, image-design, motion-pictures, software-design |
 | XR/VR/AR, showroom, game space, 3D world | virtual-worlds | 3d-object-design, software-design, motion-pictures |
+| robot, robot arm, companion or mobile robot, expressive machine | robot-design | 3d-object-design (form), robot-software (stack), motion-pictures (motion language), software-design (companion app) |
+| control, simulation, teleoperation, learned policy for an existing robot | robot-software | robot-design (if hardware changes) |
 
 If the brief is a review of something that already exists, route to `design-review` (which pulls in the medium's specialist for thresholds). If nothing fits, use design-core directly and name the gap in the handoff.
 

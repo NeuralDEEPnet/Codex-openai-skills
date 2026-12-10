@@ -27,7 +27,7 @@ Vary the model, not the theme: progressive vs dense · guided vs expert · spati
 
 ## Visual system
 
-Define spacing rhythm (e.g. 4/8-pt), grid, type scale and hierarchy, colour **roles** (not just swatches: surface, text, accent, success/warn/error, focus), elevation logic, icon and image language, controls, states, motion principles. Express them as tokens when code is involved so the system survives implementation.
+Define spacing rhythm (e.g. 4/8-pt), grid, type scale and hierarchy, colour **roles** (not just swatches: surface, text, accent, success/warn/error, focus), elevation logic, icon and image language, controls, states, motion principles. Express them as tokens when code is involved so the system survives implementation; use the DTCG 2025.10 token format (the only stable version as of 2026-12) so design tools and code share one file.
 
 **Lean system defaults** (from the house style; use them unless the project's DNA says otherwise): one accent colour; one spacing scale; one radius; one elevation logic, with spacing doing the grouping before borders or shadows; one type family in two weights; light and dark themes from the same tokens from day one; fluid layout with a readable measure. For an unbranded brief, start from the starter tokens in `house-style.md` and say so.
 

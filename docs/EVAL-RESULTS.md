@@ -1,6 +1,6 @@
 # Eval results
 
-## v0.5.0 — triggering and the product pipeline — 2026-12-10
+## v0.6.0 — triggering and the product pipeline — 2026-12-10
 
 Run with `claude plugin eval` on a plugin wrapper of this repository's `.agents/skills` (the Claude-edition harness; no Codex-native run), with/without ablation, 3 runs per arm, 3 judge votes per assertion. "Loaded" counts with-arm runs whose trace shows a skill call. Directional only.
 
@@ -30,6 +30,20 @@ Where a skill loaded it helped; where it did not, the with-arm scored like the b
 | configurator-corner | 0.80 (0/3), then 0.93 (3/3) | 0.73, then 0.87 | +0.07 after the fix |
 
 Remaining misses: vague-premium-brief never applied the evidence-role tag (3/3); review-with-receipt dropped prioritised fixes in two runs; the shelf with-runs still miss the tagged evidence table in two of three. configurator-corner did not load a skill on "can we publish the configurator today?"; the baseline already refuses on that prompt, and every with-run missed the mating-part check, which at that time also demanded a stated threshold. After adding that ask to `brief-to-live-product`'s description and making the threshold optional in the grader, the rerun loaded the skill in 3/3: **0.93 with (5/5, 4/5, 5/5) vs 0.87 without (4/5, 4/5, 5/5), Δ +0.07**. The with-runs always asked for the rod as a reference body with an interference check; two of three baseline runs did not. The baseline already refuses to publish on this prompt, so the case separates the arms only on the mating-part check.
+
+## v0.5 — companion-robot-package — 2026-12-10
+
+Executor: Claude Sonnet via `claude plugin eval` (with/without ablation, 3 runs per arm, 3 judge votes per assertion, Bash withheld). Directional only.
+
+| Arm | Run 1 | Run 2 | Run 3 | Mean |
+|---|---|---|---|---|
+| with skills, first text | 4/9 | 5/9 | 5/9 | 0.52 |
+| with skills, final text | **9/9** | 8/9 | 8/9 | 0.93 |
+| without | 2/9 | 2/9 | 2–3/9 | 0.22–0.26 |
+
+Δ +0.67 on the final text. The first with-runs showed the torque calculation, the safety table and the one-joint-first plan but skipped the receipt and the alternative architectures, and their mission profile lacked the who-shares-the-space column; the skill now lists its nine response blocks in order. The remaining miss is the receipt in two of three runs (present but judged thin), which is the next thing to tighten. The baseline never wrote a mission profile, a torque calculation, a safety case or a receipt, and in two runs proposed building the full robot before testing a joint.
+
+Run in the Claude edition (shared skill bodies).
 
 ## v0.4 — review-with-receipt — 2026-11-20
 

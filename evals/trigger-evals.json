@@ -165,6 +165,46 @@
   "should_trigger": false
  },
  {
+  "query": "design a small desk robot that reacts when I walk in, printable, cheap",
+  "skill": "robot-design",
+  "should_trigger": true
+ },
+ {
+  "query": "which motors should I use for a 1 kg payload printed arm joint?",
+  "skill": "robot-design",
+  "should_trigger": true
+ },
+ {
+  "query": "is it safe to put this robot arm next to the reception desk?",
+  "skill": "robot-design",
+  "should_trigger": true
+ },
+ {
+  "query": "turn this STEP assembly into a URDF and simulate it in MuJoCo",
+  "skill": "robot-software",
+  "should_trigger": true
+ },
+ {
+  "query": "fine-tune SmolVLA on our SO-101 demos and deploy on the Orin",
+  "skill": "robot-software",
+  "should_trigger": true
+ },
+ {
+  "query": "design a 3D printable desk lamp",
+  "skill": "robot-design",
+  "should_trigger": false
+ },
+ {
+  "query": "fix the colcon build error in my ROS 2 package",
+  "skill": "robot-software",
+  "should_trigger": false
+ },
+ {
+  "query": "write a python script to parse this CSV of joint angles",
+  "skill": "robot-software",
+  "should_trigger": false
+ },
+ {
   "query": "I've got an idea for a wall-mounted headphone hook — I want the printable model, some nice product shots and a page where people can tweak the size",
   "skill": "brief-to-live-product",
   "should_trigger": true

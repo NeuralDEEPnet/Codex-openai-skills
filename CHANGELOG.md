@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.5.0 — One geometry behind everything — 2026-12-10
+## v0.6.0 — One geometry behind everything — 2026-12-10
 
 - **New skill `brief-to-live-product`**: one physical-product brief carried through six gated stages — brief and DNA, parametric geometry, evidence pack, imagery derived from the built model, live configurator, handoff. Imagery and configurator never lead the geometry; a change after the geometry stage re-runs the evidence before anything downstream updates. Optional Neuraldeep path (3dj.app build/measure/brief/configurator plus SketchMonkey stills and turnaround) and a generic path with the same gates.
 - **Evidence pack** (`3d-object-design/references/evidence-pack.md`): the geometry section of the Design Receipt for physical parts. Uses the receipt's confidence labels (measured, observed, inferred, assumed), names the tool behind every measured row, marks rows "not run" rather than omitting them, and sends untested claims to the receipt's Not-done list. Wired into the 3d-object-design handoff, create-model's result and print-production's manufacturing gate.
@@ -11,6 +11,12 @@
 - **Triggering**: the first behavioral run showed the skills helping when they load and often not loading on short asks ("just confirm it's ready to print", "quick 404 page", "one HTML landing page"). `design-review`, `software-design`, `print-production` and `brief-to-live-product` descriptions now claim those asks with a tie-break between review and print orders; 5 trigger queries added.
 - **brief-to-live-product**: when it stops at a gate, it shows all six stages with status and the next gate's condition, with the evidence table in the reply.
 - **Evals**: graded cases `brief-to-live-shelf` (7 checks), `evidence-pack-bracket` (6 checks) and `configurator-corner` (5 checks), tasks live-01…04 and evidence-01…02, 8 trigger queries. Behavioral results in `docs/EVAL-RESULTS.md`.
+
+## v0.5 — Robotics — 2026-12-10
+
+- **New skills `robot-design` and `robot-software`** (shared with the Claude edition v0.6.0): robots as products (mission profile, package with torque calculations, actuator classes, motion DNA, safety case naming the current standards, HRI rules, one-joint-first prototyping) and the stack (ROS 2 LTS, stop chain outside the policy, canonical URDF from CAD with `references/cad-to-description.md`, simulation, sim-to-real, LeRobot data, policy ladder, Jetson deployment). Dated, tagged numbers in `robot-design/references/stack-2026.md`.
+- Director routes robots; receipt gains a robot check list; AI-use disclosure uses the EU transparency Code of Practice labels; EN 301 549 v4.1.1 baseline note; DTCG 2025.10; OpenSCAD 2026.11 note.
+- Evals: graded case `companion-robot-package`, tasks robot-01…04, 8 trigger queries.
 
 ## v0.4 — Design Receipts — 2026-11-20
 

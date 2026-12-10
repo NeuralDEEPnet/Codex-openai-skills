@@ -14,6 +14,8 @@ The project adapts a professional industrial-design studio process to software, 
 - **software-design** — UX, UI, websites, apps, design systems, coded interfaces, and digital products.
 - **image-design** — still images, campaign visuals, key art, concept images, graphics, and visual storytelling.
 - **3d-object-design** — industrial/product design, physical objects, vehicles, printable objects, CMF, and form development.
+- **robot-design** — robots as products: package, actuators, safety case, human-robot interaction, printable structure.
+- **robot-software** — ROS 2, canonical URDF from CAD, simulation, teleop and data, policies, Jetson deployment.
 - **motion-pictures** — motion design, animation, title sequences, product films, trailers, and moving visual systems.
 - **virtual-worlds** — XR/VR/AR, spatial interfaces, immersive environments, interactive worlds, and 3D ecosystems.
 
@@ -97,7 +99,7 @@ Templates for every artifact live in `.agents/skills/design-core/references/temp
 
 ## Status
 
-**v0.5.0 — one geometry behind everything** (see [CHANGELOG.md](CHANGELOG.md))
+**v0.6.0 — one geometry behind everything** (see [CHANGELOG.md](CHANGELOG.md))
 
 Depth modes, templates, concrete accessibility/manufacturing/comfort checks, explicit skill chaining, and graded evals. In a Sonnet A/B run, v0.2 passed 100% of graded checks vs 70% for v0.1 — see [docs/EVAL-RESULTS.md](docs/EVAL-RESULTS.md). The portable plugin includes the full canonical skill set. Next: worked examples and more graded cases.
 
@@ -111,7 +113,7 @@ See [LICENSE](LICENSE).
 
 ## Installable plugin
 
-Run `python scripts/build_plugin.py` to validate the source and build `dist/neuraldeep-design-studio-0.5.0.zip`. Import the package using a host that supports Agent Plugins 1.0. Repository-local Codex use continues through `.agents/skills`. The portable package contains all canonical skills under `skills/`; no paid service or MCP server is required.
+Run `python scripts/build_plugin.py` to validate the source and build `dist/neuraldeep-design-studio-0.6.0.zip`. Import the package using a host that supports Agent Plugins 1.0. Repository-local Codex use continues through `.agents/skills`. The portable package contains all canonical skills under `skills/`; no paid service or MCP server is required.
 
 GitHub Actions validates and packages each push and pull request. The validator checks skill frontmatter and description length, every relative reference inside the skills, and the eval layout (cases, graders, tasks, and a trigger query for every skill). This checks structure, not design performance. Run the behavioral prompts in `evals/tasks.jsonl` and record evidence separately.
 
