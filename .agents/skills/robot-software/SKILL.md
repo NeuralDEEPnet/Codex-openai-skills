@@ -15,7 +15,7 @@ Mission tasks and success measures (from the robot-design mission profile) · co
 
 Pick and state, with reasons:
 
-- **Framework and distribution**: ROS 2 LTS (Lyrical for new Ubuntu 24.04 builds; Jazzy where Jetson, JetPack and Isaac ROS pin it; nothing on Kilted after 2026-12). Name the distribution in the receipt.
+- **Framework and distribution**: ROS 2 LTS (Lyrical for new Ubuntu 24.04 builds; Jazzy where Jetson, JetPack and Isaac ROS pin it; nothing on Kilted, which reached end of life in November 2026). Name the distribution in the receipt.
 - **Node and topic map**: perception, state estimation, planning, control, safety, UI; message rates; which nodes are real-time.
 - **Control stack**: ros2_control hardware interface for the actuators; MoveIt 2 for arms; Nav2 for mobile bases; micro-ROS on ESP32 for motor and sensor nodes at the edge (prototyping grade).
 - **Safety path**: the stop chain from button to actuator must not pass through the learned policy or the network. Say what stops the robot when software hangs.

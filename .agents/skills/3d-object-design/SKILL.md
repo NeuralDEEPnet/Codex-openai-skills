@@ -1,6 +1,6 @@
 ---
 name: 3d-object-design
-description: Design physical or 3D-printable objects — industrial products, consumer devices, robots, enclosures, furniture, vehicles, wearables, helmets, tools, and packaging structure. Use whenever proportion, packaging of internal components, ergonomics, surfacing, CMF (colour/material/finish), manufacturability, assembly, or 3D printing matters, including "design a case for this PCB", "make a printable robot", or "develop form concepts for our device". Do not use when the deliverable is only a flat picture of an object (image-design).
+description: Design physical or 3D-printable objects — industrial products, consumer devices, robot shells and housings, enclosures, furniture, vehicles, wearables, helmets, tools, and packaging structure. Use whenever proportion, packaging of internal components, ergonomics, surfacing, CMF (colour/material/finish), manufacturability, assembly, or 3D printing matters, including "design a case for this PCB", "shape the housing for our robot", or "develop form concepts for our device". Do not use when the deliverable is only a flat picture of an object (image-design).
 ---
 
 # 3D Object Design

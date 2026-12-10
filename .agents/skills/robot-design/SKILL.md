@@ -24,10 +24,10 @@ Ask at most three questions, only where guessing wrong changes the architecture:
 Define, with numbers and `measured · observed · inferred · assumed` labels:
 
 - **Degrees of freedom** and which are actuated; **kinematic topology** (serial, parallel, differential, wheeled, legged); workspace envelope.
-- **Joint torque or force** at the worst-case pose: static load × moment arm × safety factor (start at 2× for printed structures, 1.5× for metal), then dynamic margin for the required acceleration. Show the calculation.
+- **Joint torque or force** at the worst-case pose: (payload + the masses of every downstream link and actuator) × g × moment arm at full extension × safety factor (start at 2× for printed load paths, 1.5× for metal), then a dynamic margin for the required acceleration. Show the calculation; on printed arms the robot's own mass usually dominates.
 - **Actuator class** per joint from the torque: hobby smart servo (STS3215 class, desktop arms under 0.5 kg payload); documented-rating servo (Dynamixel X class) when continuous ratings matter; quasi-direct-drive BLDC (8–30 N·m) for legs and loaded joints; stepper or geared DC for linear axes. Name the real part and its rated vs peak figures.
 - **Sensing**: joint position (encoder type), force or current sensing for contact, cameras and depth for perception, IMU for balance, bump and cliff for mobile bases.
-- **Compute tier**: ESP32-class for motor and sensor nodes; Raspberry Pi 5 class for non-learning robots; Jetson Orin class when a learned policy or vision model runs on board. State what runs where and at what rate.
+- **Compute tier**: ESP32-class for motor and sensor nodes; Raspberry Pi 5 class (with an NPU hat if needed) for robots that run no large learned policy; Jetson Orin class when a learned policy or vision model runs on board. State what runs where and at what rate.
 - **Power**: battery chemistry, cells, capacity from the duty cycle, peak current, BMS, charging; or tethered. Name the applicable battery standards.
 - **Mass and centre of mass** budget; tip-over check for anything that moves or reaches.
 - **Cost class** against the reference hardware (SO-101 class, Koch class, OpenArm class, quadruped class).
@@ -52,7 +52,7 @@ Safety is designed in, not audited on. At every depth name the applicable standa
 - Safety-related control: ISO 13849-1 performance level with category (state the target PL and why; cobot safety functions are commonly PL d, Category 3); emergency stop, safe torque off, limited speed.
 - Mobile robots: ISO 3691-4; personal care robots: ISO 13482.
 - Placing on the EU market: Machinery Regulation 2023/1230 from 2027-01-20, EMC, RED if wireless, Battery Regulation; AI Act timing for embedded AI as noted in the reference.
-- Children, pets and low-literacy users: pinch points, finger gaps (either < 4 mm or > 25 mm as a starting rule; verify against the standard), surface temperature, edge radii, tip-over.
+- Children, pets and low-literacy users: pinch points and finger gaps (ISO 13854 minimum gaps, ISO 13857 safety distances; the studio's starting rule of under 4 mm or over 25 mm is verified against them), surface temperature, edge radii, tip-over.
 
 Write it as a table: hazard · who · severity · design measure · residual risk · standard clause to verify. Label every number with its source. The studio does not certify; the receipt says so.
 
@@ -83,4 +83,4 @@ Review the real thing: the printed joint under load, the simulation at real spee
 
 ## Handoff
 
-Model, URDF and spec plus: mission profile, package table with calculations, actuator and compute list with rated figures, safety case table, HRI rules, test results so far, unresolved engineering risks, and the next prototype rung. Attach the Design Receipt (`../design-core/references/design-receipt.md`) with measured torques, masses, runtimes and timings, the standards named and which clauses remain unverified, the Not-done list, and the AI-use disclosure.
+Model, mass properties and joint datasheets for the canonical URDF (which `robot-software` builds and owns), plus: mission profile, package table with calculations, actuator and compute list with rated figures, safety case table, HRI rules, test results so far, unresolved engineering risks, and the next prototype rung. Attach the Design Receipt (`../design-core/references/design-receipt.md`) with measured torques, masses, runtimes and timings, the standards named and which clauses remain unverified, the Not-done list, and the AI-use disclosure.
